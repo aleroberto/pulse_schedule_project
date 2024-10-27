@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,14 +6,41 @@
     <title>Agendamento</title> 
     {% load static %}
     <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
-   
 </head>
 <body>
+
+
+    <!-- Barra de Navegação -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-name">PULSE SCHEDULE</span>
+            <span class="logo-slogan">Sua agenda em sintonia com você</span>
+        </div>
+    
+        <a href="#agendar">Agendar</a>
+        <a href="#cancelar">Cancelar</a>
+        <a href="#remarcar">Remarcar</a>
+        <a href="#contato">Entrar em contato</a>
+    </nav>
+
     <h1>Agendar Serviço</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Agendar</button>
     </form>
+
+    <!-- Seção de atualização -->
+<section class="update-section">
+    <h2>Mantenha-se Atualizado</h2>
+    <p>Receba lembretes de agendamentos e novidades sobre nossos serviços diretamente em seu e-mail.</p>
+    <form class="update-form">
+        <input type="email" placeholder="Digite seu e-mail" required>
+        <button type="submit">Inscrever-se</button>
+    </form>
+</section>
+
+
 </body>
 </html>
