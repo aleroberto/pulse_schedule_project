@@ -156,3 +156,46 @@ button:hover {
     background-color: #36A077; /* Cor de hover do botão */
 }
 
+
+.discover-pulse {
+    background-color: #F8F8F8; /* Cor de fundo suave */
+    padding: 40px 20px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    margin-top: 20px; /* Espaçamento superior */
+}
+
+.discover-pulse h2 {
+    color: #092E20; /* Cor principal para o título */
+    font-size: 2rem;
+    margin-bottom: 20px; /* Espaço abaixo do título */
+}
+
+.discover-pulse p {
+    color: #333; /* Cor do texto */
+    font-size: 1rem;
+    line-height: 1.6; /* Altura da linha */
+}
+
+.discover-pulse h3 {
+    color: #092E20; /* Cor do subtítulo */
+    margin-top: 20px; /* Espaçamento superior */
+}
+
+.discover-pulse blockquote {
+    border-left: 4px solid #092E20; /* Borda à esquerda para destaque */
+    padding-left: 10px; /* Espaçamento à esquerda do texto */
+    margin: 20px 0; /* Margem entre os depoimentos */
+    color: #555; /* Cor do texto do depoimento */
+    font-style: italic; /* Estilo itálico */
+}
+
+.discover-pulse ul {
+    list-style-type: disc; /* Tipo de lista */
+    padding-left: 20px; /* Espaço à esquerda da lista */
+}
+
+.discover-pulse li {
+    margin-bottom: 10px; /* Espaçamento entre itens da lista */
+}
+
