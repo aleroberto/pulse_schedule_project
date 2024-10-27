@@ -1,40 +1,201 @@
-
-
+/* Atualizações de estilo geral */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+    font-family: 'Open Sans', sans-serif; /* Fonte mais moderna e limpa */
+    background-color: #F8F8F8; /* Cor de fundo mais suave */
     margin: 0;
     padding: 20px;
+    color: #333333; /* Cor de texto padrao */
 }
 
+/* Título */
 h1 {
-    color: #333;
+    color: #092E20; /* Cor principal para o título */
+    font-size: 2rem;
+    font-weight: 600;
 }
 
+/* Estilo do formulário */
 form {
-    background: #fff;
+    background: #ffffff;
     padding: 20px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px; /* Bordas mais arredondadas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra mais suave */
 }
 
+/* Estilo de entrada, seleca e textarea */
 form input, form select, form textarea {
     width: 100%;
     padding: 10px;
     margin: 10px 0;
     border: 1px solid #ccc;
-    border-radius: 4px;
+    border-radius: 5px; /* Bordas levemente arredondadas */
+    font-family: 'Open Sans', sans-serif; /* Fonte consistente */
+    color: #333;
 }
 
+/* Estilo do botão */
 button {
-    background-color: #5cb85c;
+    background-color: #092E20; /* Cor verde escura  */
     color: white;
     border: none;
-    padding: 10px 15px;
-    border-radius: 4px;
+    padding: 10px 20px; /* Tamanho do botão um pouco maior */
+    border-radius: 5px; /* Bordas levemente arredondadas */
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 0.3s; /* Transicao suave */
 }
 
 button:hover {
-    background-color: #4cae4c;
+    background-color: #44B78B; /* Cor verde clara para hover */
 }
+
+/* Barra de Navegação */
+.navbar {
+    background-color: #092E20;
+    padding: 1rem 2rem; /* Espaço adicional para centralizar conteúdo */
+    display: flex;
+    justify-content: space-between; /* Distribui os elementos nas laterais */
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+    color: #FFFFFF; /* Cor branca para os links */
+    margin: 0 15px; /* Espaçamento entre os links */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s; /* Efeito de transição para o hover */
+}
+
+.navbar a:hover {
+    color: #44B78B; /* Cor verde clara no hover */
+}
+
+/* Logo e Slogan */
+.logo {
+    display: flex;
+    flex-direction: column;
+    color: #FFFFFF;
+}
+
+.logo-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.logo-slogan {
+    font-size: 0.85rem;
+    color: #A8DADC; /* Slogan em um tom mais claro para contraste */
+}
+
+/* Links de Navegação */
+.navbar-links a {
+    color: #FFFFFF;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+    color: #44B78B;
+}
+
+/* Seção de atualização */
+.update-section {
+    background-color: #092E20; /* Cor de fundo da seção */
+    color: #FFFFFF; /* Texto branco */
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.update-section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.update-section p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: #A8DADC; /* Tom mais claro para o texto */
+}
+
+.update-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.update-form input[type="email"] {
+    padding: 0.75rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    width: 60%;
+    max-width: 300px;
+}
+
+.update-form button {
+    background-color: #44B78B; /* Botão com tom verde */
+    color: #FFFFFF;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.update-form button:hover {
+    background-color: #36A077; /* Cor de hover do botão */
+}
+
+
+.discover-pulse {
+    background-color: #F8F8F8; /* Cor de fundo suave */
+    padding: 40px 20px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    margin-top: 20px; /* Espaçamento superior */
+}
+
+.discover-pulse h2 {
+    color: #092E20; /* Cor principal para o título */
+    font-size: 2rem;
+    margin-bottom: 20px; /* Espaço abaixo do título */
+}
+
+.discover-pulse p {
+    color: #333; /* Cor do texto */
+    font-size: 1rem;
+    line-height: 1.6; /* Altura da linha */
+}
+
+.discover-pulse h3 {
+    color: #092E20; /* Cor do subtítulo */
+    margin-top: 20px; /* Espaçamento superior */
+}
+
+.discover-pulse blockquote {
+    border-left: 4px solid #092E20; /* Borda à esquerda para destaque */
+    padding-left: 10px; /* Espaçamento à esquerda do texto */
+    margin: 20px 0; /* Margem entre os depoimentos */
+    color: #555; /* Cor do texto do depoimento */
+    font-style: italic; /* Estilo itálico */
+}
+
+.discover-pulse ul {
+    list-style-type: disc; /* Tipo de lista */
+    padding-left: 20px; /* Espaço à esquerda da lista */
+}
+
+.discover-pulse li {
+    margin-bottom: 10px; /* Espaçamento entre itens da lista */
+}
+

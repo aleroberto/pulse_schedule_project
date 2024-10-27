@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,14 +6,69 @@
     <title>Agendamento</title> 
     {% load static %}
     <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
-   
 </head>
 <body>
+
+
+    <!-- Barra de Navegação -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-name">PULSE SCHEDULE</span>
+            <span class="logo-slogan">Sua agenda em sintonia com você</span>
+        </div>
+    
+        <a href="#agendar">Agendar</a>
+        <a href="#cancelar">Cancelar</a>
+        <a href="#remarcar">Remarcar</a>
+        <a href="#contato">Entrar em contato</a>
+    </nav>
+
     <h1>Agendar Serviço</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Agendar</button>
     </form>
+
+    <!-- Seção de atualização -->
+<section class="update-section">
+    <h2>Mantenha-se Atualizado</h2>
+    <p>Receba lembretes de agendamentos e novidades sobre nossos serviços diretamente em seu e-mail.</p>
+    <form class="update-form">
+        <input type="email" placeholder="Digite seu e-mail" required>
+        <button type="submit">Inscrever-se</button>
+    </form>
+</section>
+
+<section class="discover-pulse">
+    <div class="container">
+        <h2>Descubra o Pulse Schedule</h2>
+        <p>Clientes satisfeitos em todo o Brasil já estão utilizando o Pulse Schedule para otimizar seus agendamentos. Aqui estão algumas das experiências que eles compartilharam:</p>
+        
+        <h3>Depoimentos de Clientes:</h3>
+        <blockquote>
+            <p>"O Pulse Schedule transformou a forma como gerencio meus compromissos. Agora, consigo agendar e remarcar com facilidade!"</p>
+            <footer>- Ana Clara, Empresária</footer>
+        </blockquote>
+        <blockquote>
+            <p>"As notificações me ajudam a nunca esquecer um compromisso. É uma ferramenta indispensável para o meu dia a dia!"</p>
+            <footer>- João Silva, Consultor</footer>
+        </blockquote>
+
+        <h3>Benefícios que Nossos Clientes Valorizam:</h3>
+        <ul>
+            <li><strong>Facilidade de Uso:</strong> Interface intuitiva que permite agendamentos rápidos e sem complicações.</li>
+            <li><strong>Flexibilidade:</strong> Opções para agendar, cancelar e remarcar eventos com apenas alguns cliques.</li>
+            <li><strong>Notificações Oportunas:</strong> Alertas automáticos que garantem que você nunca perca um compromisso.</li>
+            <li><strong>Suporte Dedicado:</strong> Nossa equipe está sempre pronta para ajudar com qualquer dúvida.</li>
+        </ul>
+        
+        <p>Junte-se a nós e veja como o Pulse Schedule pode transformar sua rotina!</p>
+    </div>
+</section>
+
+
+
 </body>
 </html>
