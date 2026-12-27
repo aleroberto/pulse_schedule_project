@@ -1,97 +1,88 @@
 # Pulse Schedule
 
-**Pulse Schedule** é um sistema de agendamento desenvolvido em Django que permite gerenciar seus agendamentos de maneira simples. O sistema oferece interface amigável para clientes agendarem horários, escolher os profissionais, além de integrações com o Google Calendar e envio de notificações via e-mail. 
+Aplicação web inicial de agendamento construída com Django. O escopo atualmente implementado permite registrar uma solicitação com nome do cliente, serviço e data/horário.
 
-## Recursos
+> **Status:** protótipo funcional em evolução. Não há, no código atual, integração implementada com Google Calendar, envio via SendGrid, gestão de profissionais/escala, cancelamento ou remarcação. Esses itens não são anunciados como recursos disponíveis.
 
-- Formulário de agendamento intuitivo
-- Página para cadastro dos serviços e nomes do profissionais com disponibilidade de agenda
-- Cruação e geração de escala de trabalho usando 
-- Integração com Google Calendar para sincronização de eventos
-- Envio de e-mails de confirmação utilizando SendGrid
-- Banco de dados MySQL para armazenamento de dados
-- A validação de dados acontece do lado do servidor
+## Funcionalidades presentes
 
-## Tecnologias Utilizadas
+- Formulário de solicitação de agendamento.
+- Validação no servidor para campos obrigatórios e data/horário futuro.
+- Persistência local em SQLite.
+- Confirmação após o envio (padrão Post/Redirect/Get).
+- Consulta administrativa dos registros pelo Django Admin.
 
-- **Django**: Framework web Python.
-- **MySQL**: SGDB.
-- **Google Calendar API**: Usado para integração dos agendamentos.
-- **SendGrid**: Para envio das notificações por e-mail.
-- **HTML/CSS**: Para o frontend.
+## Tecnologias
 
-## Como Começar
+- Python
+- Django 5.2
+- SQLite para desenvolvimento local
+- HTML e CSS
 
-### Pré-requisitos
+## Executar localmente
 
-Antes de começar, verifique se você possui:
+Requer Python 3.10 ou superior.
 
-- Python 3.x 
-- pip 
-- MySQL
+```bash
+git clone https://github.com/aleroberto/pulse_schedule_project.git
+cd pulse_schedule_project
 
-### Instalação
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
 
-1. Clone o repositório:
+pip install -r requirements.txt
+cd pulse_schedule
+python manage.py migrate
+python manage.py runserver
+```
 
-   ```bash
-   git clone https://github.com/seuusuario/pulse_schedule.git
-   cd pulse_schedule
-  ```
+Acesse `http://127.0.0.1:8000/agendar/`.
 
-## Recursos
+Para acessar o Django Admin, crie um usuário com `python manage.py createsuperuser` e abra `/admin/`.
 
-- Formulário de agendamento intuitivo
-- Integração com Google Calendar para sincronização de eventos
-- Envio de e-mails de confirmação utilizando SendGrid
-- Banco de dados MySQL para armazenamento de dados
-- Validação de dados no lado do servidor
+## Configuração de segurança
 
-2. Crie um ambiente virtual:
+A chave Django não deve ser armazenada no código. Configure as variáveis de ambiente antes de executar fora do ambiente local:
 
-   ```bash
-   python -m venv venv
-   ```
+- `DJANGO_SECRET_KEY`: chave aleatória e privada.
+- `DJANGO_DEBUG=false`: desativa o modo de desenvolvimento.
+- `DJANGO_ALLOWED_HOSTS`: hosts permitidos separados por vírgula.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: origens HTTPS confiáveis, separadas por vírgula.
+- `DJANGO_SECURE_SSL_REDIRECT`: redirecionamento HTTPS em produção.
 
-3. Ative o ambiente virtual:
+O modo local usa uma chave fixa apenas para desenvolvimento. Ela não deve ser usada em produção. Como uma chave anterior esteve versionada no histórico, gere uma nova chave e invalide sessões existentes caso o projeto tenha sido executado em ambiente compartilhado.
 
-   - **Windows**:
+## Testes
 
-     ```bash
-     venv\Scripts\activate
-     ```
+```bash
+python manage.py test
+```
 
-4. Instale as dependências:
+## Estrutura
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```text
+pulse_schedule/
+├── core/
+│   ├── migrations/
+│   ├── templates/core/
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+├── pulse_schedule/
+│   └── settings.py
+└── manage.py
+```
 
-6. Crie e aplique as migrations:
+## Limitações e próximos passos
 
-   ```bash
-   python manage.py migrate
-   ```
+1. Modelar profissionais, serviços e disponibilidade.
+2. Definir regra de conflito para impedir dois agendamentos no mesmo recurso/horário.
+3. Adicionar estados do agendamento e fluxos autenticados de cancelamento/remarcação.
+4. Implementar notificações somente após definir provedor e configuração segura.
+5. Avaliar integração com calendário e banco gerenciado.
+6. Adicionar proteção contra spam, rate limiting, política de privacidade e retenção de dados.
 
-7. Inicie o servidor de desenvolvimento:
-
-   ```bash
-   python manage.py runserver
-   ```
-
-8. Acesse o aplicativo em seu navegador: `http://127.0.0.1:8000/`
-
-## Contribuição
-
-Contribuições são bem-vindas, mas por favor, entre em contato antes de qualquer alteração. O uso não autorizado do código ou a reprodução do projeto não é permitido.
-
-## Licença
-
-Este projeto não está disponível para uso público ou cópia. Todos os direitos reservados a A&M Tech Solutions.
-
-## Contato
-
-Para dúvidas ou sugestões, entre em contato:
-
-- Nome: Ale Roberto
-- E-mail: alexandreroberto2@gmail.com
+A aplicação é um protótipo e ainda não deve ser utilizada para receber dados reais de clientes em produção sem controles adicionais de segurança, privacidade e operação.
