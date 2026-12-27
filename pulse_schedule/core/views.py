@@ -1,13 +1,17 @@
-from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.shortcuts import redirect, render
+
 from .forms import AgendamentoForm
 
+
 def criar_agendamento(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = AgendamentoForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect('agendamentos_lista')  
+            messages.success(request, "Agendamento registrado com sucesso.")
+            return redirect("criar_agendamento")
     else:
         form = AgendamentoForm()
-    return render(request, 'core/agendamento_form.html', {'form': form})
 
+    return render(request, "core/agendamento_form.html", {"form": form})
